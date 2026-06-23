@@ -1,0 +1,393 @@
+/* ===================================
+   XCELTECH Application Design System
+   =================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    /* XCELTECH Palette */
+    --primary-blue: #3b4998;
+    --dark-blue: #1e2b61;
+    --light-blue-bg: #eef2f7;
+    --table-header-bg: #f8fafd;
+    --accent-yellow: #ffca28;
+    --accent-yellow-hover: #fbc02d;
+    --success-green: #4caf50;
+    --white: #ffffff;
+
+    /* UI Tokens */
+    --text-primary: #333333;
+    --text-secondary: #666666;
+    --text-muted: #999999;
+    --border-color: #e0e0e0;
+    --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+    --border-radius: 8px;
+    --header-height: 70px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--light-blue-bg);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* ===================================
+   Top Navigation Bar
+   =================================== */
+
+.navbar-xceltech {
+    height: var(--header-height);
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2.5rem;
+    height: 100%;
+}
+
+.nav-link-item {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+}
+
+.nav-link-item:hover {
+    color: var(--primary-blue);
+}
+
+.nav-link-item.active {
+    color: var(--primary-blue);
+    font-weight: 700;
+}
+
+.nav-link-item.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background-color: var(--accent-yellow);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.nav-icon {
+    width: 36px;
+    height: 36px;
+    background: #e9ecf5;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-blue);
+    cursor: pointer;
+    position: relative;
+}
+
+.nav-icon .badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background: #f44336;
+    color: white;
+    font-size: 10px;
+    padding: 2px 5px;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.user-profile-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid white;
+}
+
+/* ===================================
+   Main Content Layout
+   =================================== */
+
+.app-main {
+    margin-top: var(--header-height);
+    padding: 2rem 4rem;
+}
+
+.breadcrumb-area {
+    background: var(--white);
+    padding: 1.25rem 2rem;
+    border-radius: var(--border-radius);
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.page-container {
+    background: var(--white);
+    padding: 2.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-soft);
+    min-height: 70vh;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.section-header i {
+    font-size: 1.1rem;
+}
+
+/* ===================================
+   Dashboard Stats Cards
+   =================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.xcel-stat-card {
+    background: var(--primary-blue);
+    border-radius: 12px;
+    padding: 1.5rem;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    transition: transform 0.3s ease;
+}
+
+.xcel-stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-circle {
+    width: 70px;
+    height: 70px;
+    border: 5px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+.stat-info {
+    flex: 1;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+    opacity: 0.9;
+}
+
+.stat-btn {
+    background: var(--accent-yellow);
+    color: var(--dark-blue);
+    border: none;
+    border-radius: 20px;
+    padding: 4px 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.stat-btn:hover {
+    background: var(--accent-yellow-hover);
+}
+
+/* ===================================
+   Employee Table Styling
+   =================================== */
+
+.table-header-tools {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.xcel-table-container {
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+    background: var(--white);
+}
+
+.xcel-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.xcel-table thead {
+    background-color: var(--table-header-bg);
+    border-bottom: 2px solid var(--border-color);
+}
+
+.xcel-table th {
+    padding: 1.25rem 1rem;
+    text-align: left;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.xcel-table td {
+    padding: 1.1rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    vertical-align: middle;
+}
+
+.xcel-table tr:last-child td {
+    border-bottom: none;
+}
+
+.xcel-table tbody tr:hover {
+    background-color: #fcfdfe;
+}
+
+/* Action Buttons */
+.btn-xcel-action {
+    background-color: var(--primary-blue);
+    color: white;
+    border: none;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+
+.btn-xcel-action:hover {
+    background-color: var(--dark-blue);
+    color: white;
+}
+
+.dropdown-menu {
+    z-index: 1050 !important;
+    border-radius: 8px;
+    padding: 0.5rem 0;
+    box-shadow: var(--shadow-md);
+}
+
+.dropdown-item {
+    font-size: 0.85rem;
+    padding: 0.6rem 1.25rem;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+}
+
+.dropdown-item:hover {
+    background-color: var(--light-blue-bg);
+    color: var(--primary-blue);
+}
+
+.dropdown-item i {
+    width: 18px;
+}
+
+.btn-xcel-success {
+    background-color: var(--success-green);
+    color: white;
+    padding: 8px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+/* ===================================
+   Utility Classes
+   =================================== */
+
+.text-blue {
+    color: var(--primary-blue);
+}
+
+.text-yellow {
+    color: var(--accent-yellow);
+}
+
+.mt-4 {
+    margin-top: 1.5rem;
+}
+
+.mb-4 {
+    margin-bottom: 1.5rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .navbar-xceltech {
+        padding: 0 2rem;
+    }
+
+    .app-main {
+        padding: 2rem;
+    }
+
+    .nav-links {
+        display: none;
+        /* Mobile menu needed but out of scope for immediate visual reproduction */
+    }
+}

@@ -1,0 +1,83 @@
+@model EmployeeMVC.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - XCELTECH</title>
+    <link rel="stylesheet" href="~/css/auth-styles.css" />
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Left Panel - Login Form -->
+        <div class="auth-right">
+            <div class="auth-form-container">
+                <div class="auth-form-header">
+                    <h2 class="auth-form-title">Login</h2>
+                    <p class="auth-form-subtitle">Login to your account.</p>
+                </div>
+
+                <form asp-action="Login" method="post" class="auth-form">
+                    <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
+                    <!-- Email Address -->
+                    <div class="form-group">
+                        <label asp-for="Email">E-mail Address</label>
+                        <input asp-for="Email" class="form-control" placeholder="E-mail Address" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="form-group">
+                        <label asp-for="Password">Password</label>
+                        <input asp-for="Password" type="password" class="form-control" placeholder="Password" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <!-- Remember Me and Reset Password -->
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <div class="form-check">
+                            <input asp-for="RememberMe" type="checkbox" id="rememberMe" />
+                            <label for="rememberMe">Remember me</label>
+                        </div>
+                        <div class="reset-password-link" style="margin: 0;">
+                            <a href="#">Reset Password?</a>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn-primary-auth">Sign In</button>
+                </form>
+
+                <!-- Footer Link -->
+                <div class="auth-footer-link">
+                    Don't have an account yet? <a asp-action="Register">Join KRIS today.</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel - Promotional Content -->
+        <div class="auth-left" style="background-image: url('/images/login-bg.png');">
+            <div class="auth-left-content">
+                <h1 class="auth-title">Manage all <span style="color: #fbbf24;">HR Operations</span> from the comfort of your home.</h1>
+                
+                <!-- Pagination Dots -->
+                <div style="display: flex; gap: 0.5rem; margin-top: 3rem;">
+                    <div style="width: 40px; height: 6px; background: #fbbf24; border-radius: 3px;"></div>
+                    <div style="width: 40px; height: 6px; background: rgba(255, 255, 255, 0.4); border-radius: 3px;"></div>
+                    <div style="width: 40px; height: 6px; background: rgba(255, 255, 255, 0.4); border-radius: 3px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.3/dist/jquery.validate.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation-unobtrusive@3.2.12/dist/jquery.validate.unobtrusive.min.js"></script>
+</body>
+</html>

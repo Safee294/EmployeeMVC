@@ -1,0 +1,61 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using EmployeeMVC.Models
+@inject UserManager<ApplicationUser> UserManager
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="page-container">
+    <div class="section-header">
+        <i class="fas fa-book text-muted"></i>
+        <span>Dashbaord Operations</span>
+    </div>
+
+    <!-- XCELTECH Stats Grid -->
+    <div class="stats-grid">
+        <div class="xcel-stat-card">
+            <div class="stat-circle">@ViewBag.TotalEmployees</div>
+            <div class="stat-info">
+                <div class="stat-label">Total Employees</div>
+                <a asp-controller="Employees" asp-action="Index" class="stat-btn">View All</a>
+            </div>
+        </div>
+
+        <div class="xcel-stat-card">
+            <div class="stat-circle">@ViewBag.ActiveEmployees</div>
+            <div class="stat-info">
+                <div class="stat-label">Active Staff</div>
+                <button class="stat-btn">Manage</button>
+            </div>
+        </div>
+
+        <div class="xcel-stat-card">
+            <div class="stat-circle">@ViewBag.Departments</div>
+            <div class="stat-info">
+                <div class="stat-label">Departments</div>
+                <button class="stat-btn">Details</button>
+            </div>
+        </div>
+
+        <div class="xcel-stat-card" style="opacity: 0.8;">
+            <div class="stat-circle">@ViewBag.NewThisMonth</div>
+            <div class="stat-info">
+                <div class="stat-label">New Hires</div>
+                <button class="stat-btn">Review</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card p-4 border-0 shadow-sm" style="background: #fcfdfe;">
+        <h5 class="fw-bold mb-3">Quick Navigation</h5>
+        <div class="d-flex gap-3">
+            <a asp-controller="Employees" asp-action="Create" class="btn btn-primary" style="background: var(--primary-blue); border: none;">
+                <i class="fas fa-plus me-2"></i> Add New Employee
+            </a>
+            <a asp-controller="Employees" asp-action="Index" class="btn btn-outline-secondary">
+                <i class="fas fa-search me-2"></i> Search Records
+            </a>
+        </div>
+    </div>
+</div>
+

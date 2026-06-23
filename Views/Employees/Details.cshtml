@@ -1,0 +1,72 @@
+﻿@model EmployeeMVC.Models.Employee
+
+@{
+    ViewData["Title"] = "Employee Details";
+}
+
+<div class="page-container" style="max-width: 800px; margin: 0 auto;">
+    <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+        <div class="section-header mb-0">
+            <i class="fas fa-id-card text-muted"></i>
+            <span>Employee Details</span>
+        </div>
+        <div class="d-flex gap-2">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn-xcel-action px-4">
+                <i class="fas fa-edit me-2"></i> Edit Profile
+            </a>
+            <a asp-action="Index" class="btn btn-light border">
+                <i class="fas fa-arrow-left me-2"></i> Back
+            </a>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-12 mb-4 d-flex align-items-center gap-4">
+            <div class="user-profile-circle" style="width: 100px; height: 100px; font-size: 2.5rem; background: var(--light-blue-bg); color: var(--primary-blue); display: flex; align-items: center; justify-content: center; border: 3px solid var(--white); box-shadow: var(--shadow-soft);">
+                <i class="fas fa-user border-0"></i>
+            </div>
+            <div>
+                <h2 class="mb-1 fw-bold text-dark">@Model.Name</h2>
+                <div class="badge bg-light text-blue border px-3 py-2" style="font-size: 0.9rem;">
+                    <i class="fas fa-briefcase me-2"></i>@Model.Role
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="p-3 bg-light rounded shadow-sm h-100">
+                <h6 class="text-uppercase text-muted fw-bold small mb-3 border-bottom pb-2">Personal Information</h6>
+                <div class="mb-3">
+                    <div class="small text-muted">Email Address</div>
+                    <div class="fw-bold fs-6">@Model.Email</div>
+                </div>
+                <div class="mb-3">
+                    <div class="small text-muted">Phone Number</div>
+                    <div class="fw-bold fs-6">@Model.Phone</div>
+                </div>
+                <div class="mb-3">
+                    <div class="small text-muted">Address</div>
+                    <div class="fw-bold fs-6">@Model.Address</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="p-3 bg-light rounded shadow-sm h-100">
+                <h6 class="text-uppercase text-muted fw-bold small mb-3 border-bottom pb-2">Employment Information</h6>
+                <div class="mb-3">
+                    <div class="small text-muted">Department</div>
+                    <div class="fw-bold fs-6">@Model.Department</div>
+                </div>
+                <div class="mb-3">
+                    <div class="small text-muted">Annual Salary</div>
+                    <div class="fw-bold fs-6 text-blue">$@Model.Salary.ToString("N0")</div>
+                </div>
+                <div class="mb-3">
+                    <div class="small text-muted">Joining Date</div>
+                    <div class="fw-bold fs-6">@Model.JoiningDate.ToString("MMMM dd, yyyy")</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,128 @@
+@model EmployeeMVC.Models.RegisterViewModel
+@{
+    ViewData["Title"] = "Sign Up";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - XCELTECH</title>
+    <link rel="stylesheet" href="~/css/auth-styles.css" />
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Left Panel - Promotional Content -->
+        <div class="auth-left" style="background-image: url('/images/signup-bg.png');">
+            <div class="auth-left-content">
+                <div class="auth-logo">
+                    <div class="logo-icon">X</div>
+                    <span>XCELTECH</span>
+                </div>
+
+                <h1 class="auth-title">HR Management Platform</h1>
+                <p class="auth-description">
+                    Manage all employees, payrolls, and other human resource operations.
+                </p>
+
+                <div class="auth-buttons">
+                    <button class="btn-yellow">Learn More</button>
+                    <button class="btn-outline-light">Our Features</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel - Registration Form -->
+        <div class="auth-right">
+            <div class="auth-form-container">
+                <div class="auth-form-header">
+                    <h2 class="auth-form-title">Welcome to XCELTECH</h2>
+                    <p class="auth-form-subtitle">Register your account</p>
+                </div>
+
+                <form asp-action="Register" method="post" class="auth-form">
+                    <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
+                    <!-- First Name and Last Name -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label asp-for="FirstName">First Name</label>
+                            <input asp-for="FirstName" class="form-control" placeholder="First Name" />
+                            <span asp-validation-for="FirstName" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="LastName">Last Name</label>
+                            <input asp-for="LastName" class="form-control" placeholder="Last Name" />
+                            <span asp-validation-for="LastName" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <!-- Email and Phone Number -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label asp-for="Email">E-mail Address</label>
+                            <input asp-for="Email" class="form-control" placeholder="E-mail Address" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="PhoneNumber">Phone Number</label>
+                            <input asp-for="PhoneNumber" class="form-control" placeholder="Phone Number" />
+                            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <!-- Password and Confirm Password -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label asp-for="Password">Password</label>
+                            <input asp-for="Password" type="password" class="form-control" placeholder="Password" />
+                            <span asp-validation-for="Password" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="ConfirmPassword">Confirm Password</label>
+                            <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="Confirm Password" />
+                            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <!-- Role Selection -->
+                    <div class="form-group">
+                        <label asp-for="Role">Register As</label>
+                        <select asp-for="Role" class="form-control">
+                            <option value="Employee">Employee</option>
+                            <option value="Administrator">Administrator</option>
+                        </select>
+                    </div>
+
+                    <!-- Checkboxes -->
+                    <div class="form-check">
+                        <input type="checkbox" id="newsletter" />
+                        <label for="newsletter">Yes, I want to receive KRIS newsletters</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input type="checkbox" id="terms" required />
+                        <label for="terms">
+                            I agree to all the <a href="#">Terms</a>, <a href="#">Privacy Policy</a>
+                        </label>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn-primary-auth">Create Account</button>
+                </form>
+
+                <!-- Footer Link -->
+                <div class="auth-footer-link">
+                    Already have an account? <a asp-action="Login">Log In</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.3/dist/jquery.validate.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation-unobtrusive@3.2.12/dist/jquery.validate.unobtrusive.min.js"></script>
+</body>
+</html>
